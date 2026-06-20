@@ -111,13 +111,13 @@ DriveGuard → Run new scan now
 
 Open the `Config` sheet and review at least these keys:
 
-| Key | Example | Notes |
-|---|---:|---|
-| `ROOT_FOLDER_IDS` | `root` or `1abc...,1def...` | Folder IDs to scan. |
-| `INTERNAL_DOMAINS` | `company.com,school.ac.id` | Used to detect external users/groups. |
-| `ALERT_EMAILS` | `admin@company.com` | Email recipients for completed scan summary. |
-| `SCAN_SUBFOLDERS` | `TRUE` | Recursive scan. |
-| `AUTO_RESUME_UNTIL_DONE` | `TRUE` | Creates short-lived resume triggers until queue is done. |
+| Key                      |                     Example | Notes                                                    |
+| ------------------------ | --------------------------: | -------------------------------------------------------- |
+| `ROOT_FOLDER_IDS`        | `root` or `1abc...,1def...` | Folder IDs to scan.                                      |
+| `INTERNAL_DOMAINS`       |  `company.com,school.ac.id` | Used to detect external users/groups.                    |
+| `ALERT_EMAILS`           |         `admin@company.com` | Email recipients for completed scan summary.             |
+| `SCAN_SUBFOLDERS`        |                      `TRUE` | Recursive scan.                                          |
+| `AUTO_RESUME_UNTIL_DONE` |                      `TRUE` | Creates short-lived resume triggers until queue is done. |
 
 Full configuration reference: [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md).
 
@@ -125,37 +125,37 @@ Full configuration reference: [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md).
 
 Use the `IgnoreList` sheet for accepted risks.
 
-| Type | Value | Example |
-|---|---|---|
-| `FILE_ID` | Drive file ID | `1abc...` |
-| `EMAIL` | Shared user/group email | `vendor@example.com` |
-| `DOMAIN` | External domain | `partner.com` |
-| `OWNER_EMAIL` | Owner email | `legacy@example.com` |
-| `MIME_TYPE` | MIME type | `application/pdf` |
-| `RISK_TYPE` | Risk code | `EXTERNAL_USER_READER` |
+| Type          | Value                   | Example                |
+| ------------- | ----------------------- | ---------------------- |
+| `FILE_ID`     | Drive file ID           | `1abc...`              |
+| `EMAIL`       | Shared user/group email | `vendor@example.com`   |
+| `DOMAIN`      | External domain         | `partner.com`          |
+| `OWNER_EMAIL` | Owner email             | `legacy@example.com`   |
+| `MIME_TYPE`   | MIME type               | `application/pdf`      |
+| `RISK_TYPE`   | Risk code               | `EXTERNAL_USER_READER` |
 
 Optional `Expires At` can be filled with a date to make ignore entries temporary.
 
 ## Main menu actions
 
-| Menu | Description |
-|---|---|
-| Setup workbook | Creates required sheets and default config. |
-| Run new scan now | Resets queue and starts a new scan. |
-| Resume current scan | Continues existing queue. |
-| Smoke test | Checks workbook setup and Drive API access. |
-| Install daily trigger | Runs daily based on `DAILY_TRIGGER_HOUR`. |
-| Remove DriveGuard triggers | Removes daily and resume triggers. |
-| Reset scan state | Clears queue, state, and resume triggers. |
+| Menu                       | Description                                 |
+| -------------------------- | ------------------------------------------- |
+| Setup workbook             | Creates required sheets and default config. |
+| Run new scan now           | Resets queue and starts a new scan.         |
+| Resume current scan        | Continues existing queue.                   |
+| Smoke test                 | Checks workbook setup and Drive API access. |
+| Install daily trigger      | Runs daily based on `DAILY_TRIGGER_HOUR`.   |
+| Remove DriveGuard triggers | Removes daily and resume triggers.          |
+| Reset scan state           | Clears queue, state, and resume triggers.   |
 
 ## Risk severity model
 
-| Severity | Examples |
-|---|---|
-| `CRITICAL` | Anyone with link/public has writer access. |
-| `HIGH` | Public link reader/commenter access, external editor/group writer/domain writer. |
-| `MEDIUM` | External viewer/commenter, external owner, external domain reader. |
-| `LOW` | Optional internal-domain sharing when enabled. |
+| Severity   | Examples                                                                         |
+| ---------- | -------------------------------------------------------------------------------- |
+| `CRITICAL` | Anyone with link/public has writer access.                                       |
+| `HIGH`     | Public link reader/commenter access, external editor/group writer/domain writer. |
+| `MEDIUM`   | External viewer/commenter, external owner, external domain reader.               |
+| `LOW`      | Optional internal-domain sharing when enabled.                                   |
 
 ## Operational notes
 

@@ -3,7 +3,9 @@ var DG = typeof DG !== 'undefined' ? DG : {};
 DG.getSpreadsheet_ = function () {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) {
-    throw new Error('DriveGuard must be attached to a Google Sheet. Create it with clasp --type sheets or paste it into a bound Apps Script project.');
+    throw new Error(
+      'DriveGuard must be attached to a Google Sheet. Create it with clasp --type sheets or paste it into a bound Apps Script project.'
+    );
   }
   return ss;
 };
@@ -73,12 +75,15 @@ DG.setupWorkbook = function () {
     // Do not fail setup if user permissions prevent hiding a sheet.
   }
 
-  [DG.SHEET_NAMES.CONFIG, DG.SHEET_NAMES.FINDINGS, DG.SHEET_NAMES.RUNS, DG.SHEET_NAMES.IGNORE].forEach(
-    function (name) {
-      var sheet = ss.getSheetByName(name);
-      if (sheet) sheet.autoResizeColumns(1, Math.min(sheet.getMaxColumns(), 8));
-    }
-  );
+  [
+    DG.SHEET_NAMES.CONFIG,
+    DG.SHEET_NAMES.FINDINGS,
+    DG.SHEET_NAMES.RUNS,
+    DG.SHEET_NAMES.IGNORE,
+  ].forEach(function (name) {
+    var sheet = ss.getSheetByName(name);
+    if (sheet) sheet.autoResizeColumns(1, Math.min(sheet.getMaxColumns(), 8));
+  });
 
   DG.log_('INFO', 'setup', 'Workbook prepared', { version: DG.VERSION });
   return 'DriveGuard workbook is ready.';
@@ -86,7 +91,8 @@ DG.setupWorkbook = function () {
 
 DG.readConfig_ = function () {
   var sheet = DG.getOrCreateSheet_(DG.SHEET_NAMES.CONFIG, DG.CONFIG_HEADER);
-  var values = sheet.getLastRow() >= 2 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues() : [];
+  var values =
+    sheet.getLastRow() >= 2 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues() : [];
   var raw = {};
   values.forEach(function (row) {
     var key = DG.toUpper_(row[0]);
@@ -158,7 +164,17 @@ DG.enqueueFolders_ = function (runId, items) {
   if (!items || !items.length) return;
   var now = DG.nowIso_();
   var rows = items.map(function (item) {
-    return [runId, item.folderId, item.folderPath, item.pageToken || '', 'PENDING', 0, '', now, now];
+    return [
+      runId,
+      item.folderId,
+      item.folderPath,
+      item.pageToken || '',
+      'PENDING',
+      0,
+      '',
+      now,
+      now,
+    ];
   });
   DG.appendRows_(DG.SHEET_NAMES.QUEUE, DG.QUEUE_HEADER, rows);
 };
@@ -204,23 +220,14 @@ DG.hasPendingQueue_ = function (runId) {
   if (lastRow < 2) return false;
   var values = sheet.getRange(2, 1, lastRow - 1, 5).getValues();
   return values.some(function (row) {
-    return DG.toString_(row[0]) === runId && ['PENDING', 'RUNNING'].indexOf(DG.toUpper_(row[4])) >= 0;
+    return (
+      DG.toString_(row[0]) === runId && ['PENDING', 'RUNNING'].indexOf(DG.toUpper_(row[4])) >= 0
+    );
   });
 };
 
 DG.appendRunRow_ = function (state) {
-  var row = [
-    state.runId,
-    state.startedAt,
-    '',
-    state.status,
-    0,
-    0,
-    0,
-    0,
-    0,
-    'Started',
-  ];
+  var row = [state.runId, state.startedAt, '', state.status, 0, 0, 0, 0, 0, 'Started'];
   var sheet = DG.getOrCreateSheet_(DG.SHEET_NAMES.RUNS, DG.RUNS_HEADER);
   var rowNumber = sheet.getLastRow() + 1;
   sheet.getRange(rowNumber, 1, 1, row.length).setValues([row]);

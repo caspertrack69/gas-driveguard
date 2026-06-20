@@ -2,7 +2,9 @@ var DG = typeof DG !== 'undefined' ? DG : {};
 
 DG.assertDriveService_ = function () {
   if (typeof Drive === 'undefined' || !Drive.Files || !Drive.Permissions) {
-    throw new Error('Advanced Drive Service is not enabled. Enable Drive API v3 in Apps Script Services, then push appsscript.json again.');
+    throw new Error(
+      'Advanced Drive Service is not enabled. Enable Drive API v3 in Apps Script Services, then push appsscript.json again.'
+    );
   }
   Drive.Files.list({ pageSize: 1, fields: 'files(id)' });
   return true;

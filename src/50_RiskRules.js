@@ -77,8 +77,10 @@ DG.buildActionHint_ = function (riskTypes, severity) {
   if (joined.indexOf('EXTERNAL_GROUP_WRITER') >= 0 || joined.indexOf('EXTERNAL_USER_WRITER') >= 0) {
     return 'Review external editor permissions and downgrade or remove access.';
   }
-  if (joined.indexOf('EXTERNAL_DOMAIN') >= 0) return 'Review domain-wide external sharing permission.';
-  if (joined.indexOf('EXTERNAL_OWNER') >= 0) return 'Verify file ownership and migrate ownership if required.';
+  if (joined.indexOf('EXTERNAL_DOMAIN') >= 0)
+    return 'Review domain-wide external sharing permission.';
+  if (joined.indexOf('EXTERNAL_OWNER') >= 0)
+    return 'Verify file ownership and migrate ownership if required.';
   if (severity === 'LOW') return 'Review whether this sharing rule is expected.';
   return 'Review permission list and remove access that is not required.';
 };
@@ -137,7 +139,9 @@ DG.analyzeFile_ = function (file, permissions, config, folderPath, runId, ignore
         permissionSummaries.push(summary);
       } else if (config.flagInternalDomainSharing) {
         severities.push('LOW');
-        riskTypes.push(permission.allowFileDiscovery ? 'INTERNAL_DOMAIN_DISCOVERABLE' : 'INTERNAL_DOMAIN_LINK');
+        riskTypes.push(
+          permission.allowFileDiscovery ? 'INTERNAL_DOMAIN_DISCOVERABLE' : 'INTERNAL_DOMAIN_LINK'
+        );
         permissionSummaries.push(summary);
       }
       return;

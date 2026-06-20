@@ -4,13 +4,13 @@
 
 The manifest requests these scopes:
 
-| Scope | Reason |
-|---|---|
-| `spreadsheets.currentonly` | Read/write the bound audit workbook only. |
-| `drive.metadata.readonly` | Read Drive file metadata and permissions. |
-| `script.send_mail` | Send scan completion summary. |
-| `script.scriptapp` | Create and delete scheduled triggers. |
-| `userinfo.email` | Infer default alert email and internal domain. |
+| Scope                      | Reason                                         |
+| -------------------------- | ---------------------------------------------- |
+| `spreadsheets.currentonly` | Read/write the bound audit workbook only.      |
+| `drive.metadata.readonly`  | Read Drive file metadata and permissions.      |
+| `script.send_mail`         | Send scan completion summary.                  |
+| `script.scriptapp`         | Create and delete scheduled triggers.          |
+| `userinfo.email`           | Infer default alert email and internal domain. |
 
 ## No auto-remediation by default
 

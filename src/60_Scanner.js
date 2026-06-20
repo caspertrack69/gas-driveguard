@@ -34,7 +34,8 @@ DG.runScanBatch_ = function (options) {
     if (!state) state = DG.createState_(config);
 
     state.status = 'RUNNING';
-    state.message = 'Running batch from ' + (options && options.source ? options.source : 'unknown');
+    state.message =
+      'Running batch from ' + (options && options.source ? options.source : 'unknown');
     DG.saveState_(state);
     DG.updateRunRow_(state, state.message);
 
@@ -94,7 +95,10 @@ DG.runScanBatch_ = function (options) {
                 state.newFindings++;
                 newFindingRows.push(DG.findingToRow_(finding));
                 newFindingObjects.push(finding);
-                if (state.samples.length < 12 && DG.meetsSeverity_(finding.severity, config.alertMinSeverity)) {
+                if (
+                  state.samples.length < 12 &&
+                  DG.meetsSeverity_(finding.severity, config.alertMinSeverity)
+                ) {
                   state.samples.push({
                     severity: finding.severity,
                     riskType: finding.riskType,
@@ -156,7 +160,10 @@ DG.runScanBatch_ = function (options) {
         filesThisBatch: filesThisBatch,
         newFindingsThisBatch: newFindingObjects.length,
       });
-      return 'DriveGuard batch completed. Pending queue remains; auto-resume is ' + (config.autoResumeUntilDone ? 'enabled.' : 'disabled.');
+      return (
+        'DriveGuard batch completed. Pending queue remains; auto-resume is ' +
+        (config.autoResumeUntilDone ? 'enabled.' : 'disabled.')
+      );
     }
 
     state.status = 'COMPLETED';

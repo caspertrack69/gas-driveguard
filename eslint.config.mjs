@@ -19,7 +19,14 @@ export default [
       },
     },
     rules: {
-      'no-unused-vars': ['warn', { args: 'none' }],
+      'no-unused-vars': [
+        'warn',
+        {
+          args: 'none',
+          caughtErrors: 'none',
+          varsIgnorePattern: '^(onOpen|DG_.*)$',
+        },
+      ],
       'no-var': 'off',
       'prefer-const': 'off',
     },

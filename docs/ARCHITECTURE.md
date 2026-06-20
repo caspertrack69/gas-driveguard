@@ -6,14 +6,14 @@ DriveGuard runs inside Google Apps Script V8 and is designed to be bound to a Go
 
 ## Data model
 
-| Sheet | Purpose |
-|---|---|
-| `Config` | Runtime settings. |
-| `Findings` | Deduplicated findings. |
-| `Runs` | Scan history and counters. |
-| `IgnoreList` | Accepted risk filters. |
-| `ScanQueue` | Hidden queue for folder/page scanning. |
-| `Log` | Operational logs. |
+| Sheet        | Purpose                                |
+| ------------ | -------------------------------------- |
+| `Config`     | Runtime settings.                      |
+| `Findings`   | Deduplicated findings.                 |
+| `Runs`       | Scan history and counters.             |
+| `IgnoreList` | Accepted risk filters.                 |
+| `ScanQueue`  | Hidden queue for folder/page scanning. |
+| `Log`        | Operational logs.                      |
 
 ## Scan lifecycle
 
