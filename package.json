@@ -1,0 +1,23 @@
+{
+  "name": "gas-driveguard",
+  "version": "1.0.0",
+  "description": "Open-source Google Drive permission auditor built with Google Apps Script.",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "login": "clasp login",
+    "push": "clasp push",
+    "pull": "clasp pull",
+    "open": "clasp open",
+    "deploy": "clasp deploy",
+    "format": "prettier --write \"src/**/*.js\" \"*.md\" \"docs/**/*.md\"",
+    "format:check": "prettier --check \"src/**/*.js\" \"*.md\" \"docs/**/*.md\"",
+    "lint": "eslint \"src/**/*.js\"",
+    "check": "node scripts/check-syntax.mjs"
+  },
+  "devDependencies": {
+    "@google/clasp": "latest",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0"
+  }
+}
